@@ -1,0 +1,19 @@
+{% macro quick_form(form) %}
+<form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {% for field in form if field.widget.input_type != 'hidden' %}
+    <div class="form-group mb-3">
+        {{ field.label(class="form-label") }}
+        {% if field.errors %}
+            {{ field(class="form-control is-invalid") }}
+            {% for error in field.errors %}
+                <div class="invalid-feedback">{{ error }}</div>
+            {% endfor %}
+        {% else %}
+            {{ field(class="form-control") }}
+        {% endif %}
+    </div>
+    {% endfor %}
+    {{ form.submit(class="btn btn-primary") }}
+</form>
+{% endmacro %}
