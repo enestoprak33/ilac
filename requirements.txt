@@ -1,0 +1,14 @@
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.5
+Flask-Login==0.6.3
+Werkzeug==2.3.7
+reportlab==4.0.4
+qrcode[pil]==7.4.2
+# Pillow==10.3.0 satırı çıkarıldı. qrcode[pil] gerekli Pillow versiyonunu kendisi yükleyecek.
+python-barcode==0.14.0
+pytz
+# Opsiyonel: Excel Import/Export için
+pandas
+openpyxl
+# Opsiyonel: Excel yazma motoru (reportlab PDF ile karışmasın)
+# xlsxwriter
